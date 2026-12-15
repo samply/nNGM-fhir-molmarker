@@ -1,0 +1,26 @@
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="nngm-cs-analysis-impossible-reason" />
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem" />
+  </meta>
+  <url value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-analysis-impossible-reason" />
+  <version value="0.2.0" />
+  <name value="nngm_cs_analysis_impossible_reason" />
+  <title value="nNGM Grund Analyse nicht moeglich" />
+  <status value="draft" />
+  <experimental value="false" />
+  <date value="2026-12-04" />
+  <publisher value="nNGM Konsortium" />
+  <description value="Codes des FD-Felds analysisImpossibleReason (NDP 2.0)." />
+  <caseSensitive value="true" />
+  <content value="complete" />
+  <count value="2" />
+  <concept>
+    <code value="tumorMaterialInsufficientOrUnsuitable" />
+    <display value="Tumormaterial nicht ausreichend/geeignet" />
+  </concept>
+  <concept>
+    <code value="other" />
+    <display value="Anderes" />
+  </concept>
+</CodeSystem>

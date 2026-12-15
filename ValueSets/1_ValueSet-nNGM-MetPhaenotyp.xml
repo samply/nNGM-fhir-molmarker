@@ -1,0 +1,17 @@
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="nngm-vs-met-phaenotyp" />
+  <url value="http://uk-koeln.de/fhir/ValueSet/nNGM/nngm-vs-met-phaenotyp" />
+  <version value="0.2.0" />
+  <name value="nngm_vs_met_phaenotyp" />
+  <title value="nNGM MET-Phaenotyp" />
+  <status value="draft" />
+  <experimental value="false" />
+  <date value="2026-12-04" />
+  <publisher value="nNGM Konsortium" />
+  <description value="MET-Phaenotyp einer Strukturvariante." />
+  <compose>
+    <include>
+      <system value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-met-phaenotyp" />
+    </include>
+  </compose>
+</ValueSet>

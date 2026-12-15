@@ -1,0 +1,810 @@
+<StructureDefinition xmlns="http://hl7.org/fhir">
+  <id value="Profile-nNGM-Observation-Einfache-Variante" />
+  <url value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-Einfache-Variante" />
+  <version value="0.3.1" />
+  <name value="Profile_nNGM_Observation_Einfache_Variante" />
+  <title value="nNGM FHIR Profil Einfache Variante (NGS Panel)" />
+  <status value="draft" />
+  <date value="2026-12-15" />
+  <publisher value="nNGM Konsortium" />
+  <description value="Observation-Profil für eine Small-Variant-Zeile (geneTable/smallVariantsTableEntry) des nNGM-Formulars Panel (Functional Design NDP 2.0), abgeleitet von mii-pr-mtb-einfache-variante. Verknüpfung: DiagnosticReport.result:EinfacheVariante." />
+  <fhirVersion value="4.0.1" />
+  <kind value="resource" />
+  <abstract value="false" />
+  <type value="Observation" />
+  <baseDefinition value="https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-einfache-variante" />
+  <derivation value="constraint" />
+  <differential>
+    <element id="Observation.extension">
+      <path value="Observation.extension" />
+      <slicing>
+        <discriminator>
+          <type value="value" />
+          <path value="url" />
+        </discriminator>
+        <description value="Slicing der nNGM-Extensions über die URL" />
+        <rules value="open" />
+      </slicing>
+    </element>
+    <element id="Observation.extension:completelyEvaluable">
+      <path value="Observation.extension" />
+      <sliceName value="completelyEvaluable" />
+      <short value="Vollständig auswertbar" />
+      <definition value="Vollständig auswertbar" />
+      <min value="0" />
+      <max value="1" />
+      <type>
+        <code value="Extension" />
+        <profile value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/completlyEvaluable" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsCompletelyEvaluable" />
+        <comment value="Vollständig auswertbar" />
+      </mapping>
+    </element>
+    <element id="Observation.extension:completelyEvaluable.url">
+      <path value="Observation.extension.url" />
+      <short value="URL der Extension completelyEvaluable" />
+      <fixedUri value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/completlyEvaluable" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.extension:completelyEvaluable.value[x]">
+      <path value="Observation.extension.value[x]" />
+      <short value="Vollständig auswertbar" />
+      <definition value="Vollständig auswertbar" />
+      <type>
+        <code value="boolean" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsCompletelyEvaluable" />
+        <comment value="Vollständig auswertbar" />
+      </mapping>
+    </element>
+    <element id="Observation.status">
+      <path value="Observation.status" />
+      <short value="Status" />
+      <definition value="Status der Beobachtung" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.code">
+      <path value="Observation.code" />
+      <short value="Code der Observation" />
+      <definition value="Code der Observation: Genetic variant assessment (http://loinc.org 69548-6)" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="69548-6" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.code.coding.system">
+      <path value="Observation.code.coding.system" />
+      <short value="Codesystem: http://loinc.org" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.code.coding.code">
+      <path value="Observation.code.coding.code" />
+      <short value="Code: 69548-6" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.subject">
+      <path value="Observation.subject" />
+      <short value="Patient oder Proband" />
+      <definition value="Der Patient oder die Gruppe auf die sich die Variante bezieht" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/Patient/nNGM/pseudonymisiert" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/Patient/nNGM/patient" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.specimen">
+      <path value="Observation.specimen" />
+      <short value="Probe" />
+      <definition value="Die untersuchte Probe" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Specimen" />
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Specimen" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:gene-studied">
+      <path value="Observation.component" />
+      <sliceName value="gene-studied" />
+      <short value="Untersuchtes Gen (nNGM: Gen)" />
+      <definition value="Gen auf dem sich die Variante befindet. (nNGM: Gen)" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsGene" />
+        <comment value="Gen" />
+      </mapping>
+    </element>
+    <element id="Observation.component:gene-studied.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 48018-6" />
+      <definition value="Code der Komponente Gen: http://loinc.org 48018-6" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="48018-6" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:gene-studied.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Gen" />
+      <definition value="Gen" />
+      <type>
+        <code value="CodeableConcept" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsGene" />
+        <comment value="Gen" />
+      </mapping>
+    </element>
+    <element id="Observation.component:gene-studied.value[x].coding">
+      <path value="Observation.component.value[x].coding" />
+      <short value="Gen: Coding" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:gene-studied.value[x].coding.code">
+      <path value="Observation.component.value[x].coding.code" />
+      <short value="Gen: Code" />
+      <definition value="Gen" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsGene" />
+        <comment value="Gen" />
+      </mapping>
+    </element>
+    <element id="Observation.component:chromosome-identifier">
+      <path value="Observation.component" />
+      <sliceName value="chromosome-identifier" />
+      <short value="Chromosom" />
+      <definition value="Chromosome auf dem sich die Variante befindet (chr1 - chr22, chrX, chrY). (nNGM: Chromosom)" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsChromosome" />
+        <comment value="Chromosom" />
+      </mapping>
+    </element>
+    <element id="Observation.component:chromosome-identifier.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 48000-4" />
+      <definition value="Code der Komponente Chromosom: http://loinc.org 48000-4" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="48000-4" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:chromosome-identifier.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Chromosom" />
+      <definition value="Chromosom" />
+      <type>
+        <code value="CodeableConcept" />
+      </type>
+      <mustSupport value="true" />
+      <binding>
+        <strength value="extensible" />
+        <valueSet value="http://loinc.org/vs/LL2938-0" />
+      </binding>
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsChromosome" />
+        <comment value="Chromosom" />
+      </mapping>
+    </element>
+    <element id="Observation.component:chromosome-identifier.value[x].coding">
+      <path value="Observation.component.value[x].coding" />
+      <short value="Chromosom: Coding" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:chromosome-identifier.value[x].coding.code">
+      <path value="Observation.component.value[x].coding.code" />
+      <short value="Chromosom: Code" />
+      <definition value="Chromosom" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsChromosome" />
+        <comment value="Chromosom" />
+      </mapping>
+    </element>
+    <element id="Observation.component:representative-coding-hgvs">
+      <path value="Observation.component" />
+      <sliceName value="representative-coding-hgvs" />
+      <short value="DNA-Änderung c.HGVS (nNGM: c. (nach HGVS -Human Genome Variation Society))" />
+      <definition value="HGVS-kodierte Variantenbeschreibung im kodierenden Bereich auf DNA-Baseneben. (nNGM: c. (nach HGVS -Human Genome Variation Society))" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsHgvsC" />
+        <comment value="c. (nach HGVS -Human Genome Variation Society)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:representative-coding-hgvs.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 48004-6" />
+      <definition value="Code der Komponente c. (nach HGVS -Human Genome Variation Society): http://loinc.org 48004-6" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="48004-6" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:representative-coding-hgvs.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="c. (nach HGVS -Human Genome Variation Society)" />
+      <definition value="c. (nach HGVS -Human Genome Variation Society)" />
+      <type>
+        <code value="CodeableConcept" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsHgvsC" />
+        <comment value="c. (nach HGVS -Human Genome Variation Society)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:representative-coding-hgvs.value[x].coding">
+      <path value="Observation.component.value[x].coding" />
+      <short value="c. (nach HGVS -Human Genome Variation Society): Coding" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:representative-coding-hgvs.value[x].coding.code">
+      <path value="Observation.component.value[x].coding.code" />
+      <short value="c. (nach HGVS -Human Genome Variation Society): Code" />
+      <definition value="c. (nach HGVS -Human Genome Variation Society)" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsHgvsC" />
+        <comment value="c. (nach HGVS -Human Genome Variation Society)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:representative-transcript-ref-seq">
+      <path value="Observation.component" />
+      <sliceName value="representative-transcript-ref-seq" />
+      <short value="Transcript ID (nNGM: Ref. Seq. ID)" />
+      <definition value="Ensemble Transcript ID ('ENST...'). (nNGM: Ref. Seq. ID)" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsRefSeqId" />
+        <comment value="Ref. Seq. ID" />
+      </mapping>
+    </element>
+    <element id="Observation.component:representative-transcript-ref-seq.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 51958-7" />
+      <definition value="Code der Komponente Ref. Seq. ID: http://loinc.org 51958-7" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="51958-7" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:representative-transcript-ref-seq.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Ref. Seq. ID" />
+      <definition value="Ref. Seq. ID" />
+      <type>
+        <code value="CodeableConcept" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsRefSeqId" />
+        <comment value="Ref. Seq. ID" />
+      </mapping>
+    </element>
+    <element id="Observation.component:representative-transcript-ref-seq.value[x].coding">
+      <path value="Observation.component.value[x].coding" />
+      <short value="Ref. Seq. ID: Coding" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:representative-transcript-ref-seq.value[x].coding.code">
+      <path value="Observation.component.value[x].coding.code" />
+      <short value="Ref. Seq. ID: Code" />
+      <definition value="Ref. Seq. ID" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsRefSeqId" />
+        <comment value="Ref. Seq. ID" />
+      </mapping>
+    </element>
+    <element id="Observation.component:representative-transcript-ref-seq.value[x].text">
+      <path value="Observation.component.value[x].text" />
+      <short value="Ref. Seq. ID (Freitext)" />
+      <definition value="Ref. Seq. ID" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsOtherRefSeqId" />
+        <comment value="Ref. Seq. ID" />
+      </mapping>
+    </element>
+    <element id="Observation.component:exact-start-end">
+      <path value="Observation.component" />
+      <sliceName value="exact-start-end" />
+      <short value="Position (nNGM: Position (Start/Stop))" />
+      <definition value="Genaue Position der genetischen Variante. (nNGM: Position (Start/Stop))" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsStartPosition" />
+        <comment value="Position Start (1-basiert)" />
+      </mapping>
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsStopPosition" />
+        <comment value="Position Stop (1-basiert)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:exact-start-end.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 81254-5" />
+      <definition value="Code der Komponente Position (Start/Stop): http://loinc.org 81254-5" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="81254-5" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:exact-start-end.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Position (Start/Stop)" />
+      <definition value="Position (Start/Stop)" />
+      <type>
+        <code value="Range" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsStartPosition" />
+        <comment value="Position Start (1-basiert)" />
+      </mapping>
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsStopPosition" />
+        <comment value="Position Stop (1-basiert)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:exact-start-end.value[x].low">
+      <path value="Observation.component.value[x].low" />
+      <short value="Position Start (1-basiert)" />
+      <definition value="Position Start (1-basiert)" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsStartPosition" />
+        <comment value="Position Start (1-basiert)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:exact-start-end.value[x].high">
+      <path value="Observation.component.value[x].high" />
+      <short value="Position Stop (1-basiert)" />
+      <definition value="Position Stop (1-basiert)" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsStopPosition" />
+        <comment value="Position Stop (1-basiert)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:ref-allele">
+      <path value="Observation.component" />
+      <sliceName value="ref-allele" />
+      <short value="Referenz-Allel (nNGM: Ref Allel (Nukleotid, genomischer + Strang))" />
+      <definition value="Referenzsequenz am Ort der genetischen Variante. (nNGM: Ref Allel (Nukleotid, genomischer + Strang))" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsRefAllele" />
+        <comment value="Ref Allel (Nukleotid, genomischer + Strang)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:ref-allele.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 69547-8" />
+      <definition value="Code der Komponente Ref Allel (Nukleotid, genomischer + Strang): http://loinc.org 69547-8" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="69547-8" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:ref-allele.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Ref Allel (Nukleotid, genomischer + Strang)" />
+      <definition value="Ref Allel (Nukleotid, genomischer + Strang)" />
+      <type>
+        <code value="string" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsRefAllele" />
+        <comment value="Ref Allel (Nukleotid, genomischer + Strang)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:alt-allele">
+      <path value="Observation.component" />
+      <sliceName value="alt-allele" />
+      <short value="Alternatives Allel (nNGM: Alt Allel (Nukleotid, genomischer + Strang))" />
+      <definition value="Veränderte Sequenz. (nNGM: Alt Allel (Nukleotid, genomischer + Strang))" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsAltAllele" />
+        <comment value="Alt Allel (Nukleotid, genomischer + Strang)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:alt-allele.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 69551-0" />
+      <definition value="Code der Komponente Alt Allel (Nukleotid, genomischer + Strang): http://loinc.org 69551-0" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="69551-0" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:alt-allele.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Alt Allel (Nukleotid, genomischer + Strang)" />
+      <definition value="Alt Allel (Nukleotid, genomischer + Strang)" />
+      <type>
+        <code value="string" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsAltAllele" />
+        <comment value="Alt Allel (Nukleotid, genomischer + Strang)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:sample-allelic-frequency">
+      <path value="Observation.component" />
+      <sliceName value="sample-allelic-frequency" />
+      <short value="Allelfrequenz in der Probe (nNGM: Allelic fraction (Allelfrequenz)(0 bis 1))" />
+      <definition value="Relative Häufigkeit des Allels am Ort der Variante. (nNGM: Allelic fraction (Allelfrequenz)(0 bis 1))" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAllelicFraction" />
+        <comment value="Allelic fraction (Allelfrequenz)(0 bis 1)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:sample-allelic-frequency.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 81258-6" />
+      <definition value="Code der Komponente Allelic fraction (Allelfrequenz)(0 bis 1): http://loinc.org 81258-6" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="81258-6" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:sample-allelic-frequency.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Allelic fraction (Allelfrequenz)(0 bis 1)" />
+      <definition value="Allelic fraction (Allelfrequenz)(0 bis 1)" />
+      <type>
+        <code value="Quantity" />
+      </type>
+      <constraint>
+        <key value="nngm-af-1" />
+        <severity value="error" />
+        <human value="Allelfrequenz muss zwischen 0 und 1 liegen" />
+        <expression value="value.exists() implies (value &gt;= 0 and value &lt;= 1)" />
+      </constraint>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAllelicFraction" />
+        <comment value="Allelic fraction (Allelfrequenz)(0 bis 1)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:sample-allelic-frequency.value[x].value">
+      <path value="Observation.component.value[x].value" />
+      <short value="Allelic fraction (Allelfrequenz)(0 bis 1): Wert" />
+      <definition value="Allelic fraction (Allelfrequenz)(0 bis 1)" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAllelicFraction" />
+        <comment value="Allelic fraction (Allelfrequenz)(0 bis 1)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:representative-protein-hgvs">
+      <path value="Observation.component" />
+      <sliceName value="representative-protein-hgvs" />
+      <short value="Aminosäure-Änderung p.HGVS (nNGM: p. (nach HGVS -Human Genome Variation Society))" />
+      <definition value="HGVS-kodierte Variantenbeschreibung im kodierenden Bereich auf Aminosäuren-Ebene. (nNGM: p. (nach HGVS -Human Genome Variation Society))" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsHgvsP" />
+        <comment value="p. (nach HGVS -Human Genome Variation Society)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:representative-protein-hgvs.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 48005-3" />
+      <definition value="Code der Komponente p. (nach HGVS -Human Genome Variation Society): http://loinc.org 48005-3" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="48005-3" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:representative-protein-hgvs.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="p. (nach HGVS -Human Genome Variation Society)" />
+      <definition value="p. (nach HGVS -Human Genome Variation Society)" />
+      <type>
+        <code value="CodeableConcept" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsHgvsP" />
+        <comment value="p. (nach HGVS -Human Genome Variation Society)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:representative-protein-hgvs.value[x].coding">
+      <path value="Observation.component.value[x].coding" />
+      <short value="p. (nach HGVS -Human Genome Variation Society): Coding" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:representative-protein-hgvs.value[x].coding.code">
+      <path value="Observation.component.value[x].coding.code" />
+      <short value="p. (nach HGVS -Human Genome Variation Society): Code" />
+      <definition value="p. (nach HGVS -Human Genome Variation Society)" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsHgvsP" />
+        <comment value="p. (nach HGVS -Human Genome Variation Society)" />
+      </mapping>
+    </element>
+    <element id="Observation.component:dna-region">
+      <path value="Observation.component" />
+      <sliceName value="dna-region" />
+      <short value="Exon" />
+      <definition value="Menschenlesbarer Name des Exons als Text, typischeweise Exon # (nNGM: Exon)" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsExon" />
+        <comment value="Exon" />
+      </mapping>
+    </element>
+    <element id="Observation.component:dna-region.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 47999-8" />
+      <definition value="Code der Komponente Exon: http://loinc.org 47999-8" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="47999-8" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:dna-region.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Exon" />
+      <definition value="Exon" />
+      <type>
+        <code value="string" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsExon" />
+        <comment value="Exon" />
+      </mapping>
+    </element>
+    <element id="Observation.component:coverage">
+      <path value="Observation.component" />
+      <sliceName value="coverage" />
+      <short value="Coverage (Gesamt-Lesetiefe)" />
+      <definition value="Coverage" />
+      <min value="0" />
+      <max value="1" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsCoverage" />
+        <comment value="Coverage" />
+      </mapping>
+    </element>
+    <element id="Observation.component:coverage.code">
+      <path value="Observation.component.code" />
+      <short value="Code: coverage (nNGM)" />
+      <definition value="nNGM-Code für die Gesamt-Lesetiefe (MII/LOINC bietet keine passende Komponente)." />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-variante-komponente" />
+          <code value="coverage" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:coverage.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Coverage" />
+      <definition value="Coverage" />
+      <min value="1" />
+      <type>
+        <code value="Quantity" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsCoverage" />
+        <comment value="Coverage" />
+      </mapping>
+    </element>
+    <element id="Observation.component:coverage.value[x].value">
+      <path value="Observation.component.value[x].value" />
+      <short value="Coverage: Wert" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsCoverage" />
+        <comment value="Coverage" />
+      </mapping>
+    </element>
+    <element id="Observation.component:reference-sequence-assembly">
+      <path value="Observation.component" />
+      <sliceName value="reference-sequence-assembly" />
+      <short value="Referenzgenom-Assembly (nNGM: Genome build)" />
+      <definition value="Die verwendete Referenzgenom-Version wie z.B. GRCh37 oder GRCh38 (nNGM: Genome build)" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsGenomeBuild" />
+        <comment value="Genome build" />
+      </mapping>
+    </element>
+    <element id="Observation.component:reference-sequence-assembly.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 62374-4" />
+      <definition value="Code der Komponente Genome build: http://loinc.org 62374-4" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="62374-4" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:reference-sequence-assembly.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Genome build" />
+      <definition value="Genome build" />
+      <type>
+        <code value="CodeableConcept" />
+      </type>
+      <mustSupport value="true" />
+      <binding>
+        <strength value="extensible" />
+        <valueSet value="http://loinc.org/vs/LL1040-6" />
+      </binding>
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsGenomeBuild" />
+        <comment value="Genome build" />
+      </mapping>
+    </element>
+    <element id="Observation.component:reference-sequence-assembly.value[x].coding">
+      <path value="Observation.component.value[x].coding" />
+      <short value="Genome build: Coding" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:reference-sequence-assembly.value[x].coding.code">
+      <path value="Observation.component.value[x].coding.code" />
+      <short value="Genome build: Code" />
+      <definition value="Genome build" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsAdditionalInformationGroup/smallVariantsGenomeBuild" />
+        <comment value="Genome build" />
+      </mapping>
+    </element>
+    <element id="Observation.component:genomic-source-class">
+      <path value="Observation.component" />
+      <sliceName value="genomic-source-class" />
+      <short value="Genomische Herkunftsklasse (nNGM: Quelle)" />
+      <definition value="Die Herkunft der Variante wie z.B. somatisch oder Keimbahn (nNGM: Quelle)" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsGenomicSource" />
+        <comment value="Quelle" />
+      </mapping>
+    </element>
+    <element id="Observation.component:genomic-source-class.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 48002-0" />
+      <definition value="Code der Komponente Quelle: http://loinc.org 48002-0" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="48002-0" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:genomic-source-class.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Quelle" />
+      <definition value="Quelle" />
+      <type>
+        <code value="CodeableConcept" />
+      </type>
+      <mustSupport value="true" />
+      <binding>
+        <strength value="extensible" />
+        <valueSet value="http://loinc.org/vs/LL378-1" />
+      </binding>
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsGenomicSource" />
+        <comment value="Quelle" />
+      </mapping>
+    </element>
+    <element id="Observation.component:genomic-source-class.value[x].coding">
+      <path value="Observation.component.value[x].coding" />
+      <short value="Quelle: Coding" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:genomic-source-class.value[x].coding.code">
+      <path value="Observation.component.value[x].coding.code" />
+      <short value="Quelle: Code" />
+      <definition value="Quelle" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsGenomicSource" />
+        <comment value="Quelle" />
+      </mapping>
+    </element>
+  </differential>
+</StructureDefinition>

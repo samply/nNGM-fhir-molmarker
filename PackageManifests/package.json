@@ -1,0 +1,27 @@
+{
+  "name": "de.uk-koeln.nngm.molekular",
+  "version": "0.3.1",
+  "title": "nNGM Molekulare Daten",
+  "description": "nNGM FHIR-Profile fuer molekulare Daten (Panel: Small Variants, CNV, Strukturvarianten, TMB), abgeleitet vom MII Erweiterungsmodul Molekulares Tumorboard",
+  "author": "mohamedlambarki",
+  "license": "CC0-1.0",
+  "type": "IG",
+  "keywords": [
+    "nNGM",
+    "MII",
+    "MTB",
+    "MolGen"
+  ],
+  "fhirVersions": [
+    "4.0.1"
+  ],
+  "canonical": "http://uk-koeln.de/fhir",
+  "url": "http://uk-koeln.de/fhir",
+  "jurisdiction": "urn:iso:std:iso:3166#DE",
+  "dependencies": {
+    "de.medizininformatikinitiative.kerndatensatz.mtb": "2027.0.0-ballot.1",
+    "de.medizininformatikinitiative.kerndatensatz.molgen": "2027.0.0-ballot.1",
+    "de.medizininformatikinitiative.kerndatensatz.onkologie": "2027.0.0-ballot.1",
+    "hl7.fhir.uv.genomics-reporting": "3.0.0"
+  }
+}

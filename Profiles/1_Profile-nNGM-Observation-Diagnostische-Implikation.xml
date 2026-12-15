@@ -1,0 +1,150 @@
+<StructureDefinition xmlns="http://hl7.org/fhir">
+  <id value="Profile-nNGM-Observation-Diagnostische-Implikation" />
+  <url value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-Diagnostische-Implikation" />
+  <version value="0.3.1" />
+  <name value="Profile_nNGM_Observation_Diagnostische_Implikation" />
+  <title value="nNGM FHIR Profil Diagnostische Implikation (Biologische Interpretation)" />
+  <status value="draft" />
+  <date value="2026-12-15" />
+  <publisher value="nNGM Konsortium" />
+  <description value="Observation-Profil für die Biologische Interpretation (smallVariantsConsequence), abgeleitet von mii-pr-mtb-diagnostische-implikation. Verweist per derivedFrom auf die Einfache Variante." />
+  <fhirVersion value="4.0.1" />
+  <kind value="resource" />
+  <abstract value="false" />
+  <type value="Observation" />
+  <baseDefinition value="https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-diagnostische-implikation" />
+  <derivation value="constraint" />
+  <differential>
+    <element id="Observation.status">
+      <path value="Observation.status" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.code">
+      <path value="Observation.code" />
+      <short value="Code der Observation" />
+      <definition value="Code der Observation: Diagnostic implication (http://hl7.org/fhir/uv/genomics-reporting/CodeSystem/tbd-codes-cs diagnostic-implication)" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://hl7.org/fhir/uv/genomics-reporting/CodeSystem/tbd-codes-cs" />
+          <code value="diagnostic-implication" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.code.coding.system">
+      <path value="Observation.code.coding.system" />
+      <short value="Codesystem: http://hl7.org/fhir/uv/genomics-reporting/CodeSystem/tbd-codes-cs" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.code.coding.code">
+      <path value="Observation.code.coding.code" />
+      <short value="Code: diagnostic-implication" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.subject">
+      <path value="Observation.subject" />
+      <short value="Patient" />
+      <definition value="Der Patient auf den sich die diagnostische Implikation bezieht" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/Patient/nNGM/pseudonymisiert" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/Patient/nNGM/patient" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.specimen">
+      <path value="Observation.specimen" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Specimen" />
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Specimen" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.derivedFrom:variant">
+      <path value="Observation.derivedFrom" />
+      <sliceName value="variant" />
+      <short value="Zugehörige Einfache Variante" />
+      <definition value="Zugehörige Einfache Variante" />
+      <min value="1" />
+      <max value="1" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-Einfache-Variante" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:clinical-significance">
+      <path value="Observation.component" />
+      <sliceName value="clinical-significance" />
+      <short value="Klinische Signifikanz (nNGM: Biologische Interpretation)" />
+      <definition value="Interpretation oder Einschätzung einer oder mehrerer genetischer Varianten. (nNGM: Biologische Interpretation)" />
+      <min value="1" />
+      <max value="1" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsConsequence" />
+        <comment value="Biologische Interpretation" />
+      </mapping>
+    </element>
+    <element id="Observation.component:clinical-significance.code">
+      <path value="Observation.component.code" />
+      <short value="Code: 53037-8" />
+      <definition value="Code der Komponente Biologische Interpretation: http://loinc.org 53037-8" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://loinc.org" />
+          <code value="53037-8" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:clinical-significance.value[x]">
+      <path value="Observation.component.value[x]" />
+      <short value="Biologische Interpretation" />
+      <definition value="Biologische Interpretation" />
+      <type>
+        <code value="CodeableConcept" />
+      </type>
+      <mustSupport value="true" />
+      <binding>
+        <strength value="required" />
+        <valueSet value="http://uk-koeln.de/fhir/ValueSet/nNGM/nngm-vs-biologische-interpretation" />
+      </binding>
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsConsequence" />
+        <comment value="Biologische Interpretation" />
+      </mapping>
+    </element>
+    <element id="Observation.component:clinical-significance.value[x].coding">
+      <path value="Observation.component.value[x].coding" />
+      <short value="Biologische Interpretation: Coding" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.component:clinical-significance.value[x].coding.code">
+      <path value="Observation.component.value[x].coding.code" />
+      <short value="Biologische Interpretation: Code" />
+      <definition value="Biologische Interpretation" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsConsequence" />
+        <comment value="Biologische Interpretation" />
+      </mapping>
+    </element>
+    <element id="Observation.component:clinical-significance.value[x].text">
+      <path value="Observation.component.value[x].text" />
+      <short value='Bitte spezifizieren Sie "Anderes" (Freitext)' />
+      <definition value='Bitte spezifizieren Sie "Anderes"' />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsOtherConsequence" />
+        <comment value='Bitte spezifizieren Sie "Anderes"' />
+      </mapping>
+    </element>
+  </differential>
+</StructureDefinition>

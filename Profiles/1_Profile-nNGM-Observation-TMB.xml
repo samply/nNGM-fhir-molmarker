@@ -1,0 +1,96 @@
+<StructureDefinition xmlns="http://hl7.org/fhir">
+  <id value="Profile-nNGM-Observation-TMB" />
+  <url value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-TMB" />
+  <version value="0.3.1" />
+  <name value="Profile_nNGM_Observation_TMB" />
+  <title value="nNGM FHIR Profil Tumormutationslast (NGS Panel)" />
+  <status value="draft" />
+  <date value="2026-12-15" />
+  <publisher value="nNGM Konsortium" />
+  <description value="Observation-Profil für die Tumormutationslast (tmbGroup/tmb) des nNGM-Formulars Panel (NDP 2.0), abgeleitet von mii-pr-mtb-mutationslast. Verknüpfung: DiagnosticReport.result:TumorMutionalBurden." />
+  <fhirVersion value="4.0.1" />
+  <kind value="resource" />
+  <abstract value="false" />
+  <type value="Observation" />
+  <baseDefinition value="https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-mutationslast" />
+  <derivation value="constraint" />
+  <differential>
+    <element id="Observation.status">
+      <path value="Observation.status" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.code">
+      <path value="Observation.code" />
+      <short value="Code der Observation" />
+      <definition value="Code der Observation: Mutations/Megabase [# Ratio] in Tumor (http://loinc.org 94076-7)" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.code.coding">
+      <path value="Observation.code.coding" />
+      <short value="Code: Mutations/Megabase [# Ratio] in Tumor" />
+      <patternCoding>
+        <system value="http://loinc.org" />
+        <code value="94076-7" />
+        <display value="Mutations/Megabase [# Ratio] in Tumor" />
+      </patternCoding>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.code.coding.system">
+      <path value="Observation.code.coding.system" />
+      <short value="Codesystem: http://loinc.org" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.code.coding.code">
+      <path value="Observation.code.coding.code" />
+      <short value="Code: 94076-7" />
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.subject">
+      <path value="Observation.subject" />
+      <short value="Patient" />
+      <definition value="Der Patient auf den sich die Beobachtung bezieht" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/Patient/nNGM/pseudonymisiert" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/Patient/nNGM/patient" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.specimen">
+      <path value="Observation.specimen" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Specimen" />
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Specimen" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="Observation.value[x]">
+      <path value="Observation.value[x]" />
+      <short value="Tumormutationslast" />
+      <definition value="Tumormutationslast" />
+      <min value="1" />
+      <type>
+        <code value="Quantity" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/tmbGroup/tmb" />
+        <comment value="Tumormutationslast" />
+      </mapping>
+    </element>
+    <element id="Observation.value[x].value">
+      <path value="Observation.value[x].value" />
+      <short value="Tumormutationslast: Wert" />
+      <definition value="Tumormutationslast" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/tmbGroup/tmb" />
+        <comment value="Tumormutationslast" />
+      </mapping>
+    </element>
+  </differential>
+</StructureDefinition>

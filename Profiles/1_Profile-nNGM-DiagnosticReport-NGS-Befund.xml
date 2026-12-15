@@ -1,0 +1,363 @@
+<StructureDefinition xmlns="http://hl7.org/fhir">
+  <id value="Profile-nNGM-DiagnosticReport-NGS-Befund" />
+  <url value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-DiagnosticReport-NGS-Befund" />
+  <version value="0.3.1" />
+  <name value="Profile_nNGM_DiagnosticReport_NGS_Befund" />
+  <title value="nNGM FHIR Profil NGS-Panel Befund" />
+  <status value="draft" />
+  <date value="2026-12-15" />
+  <publisher value="nNGM Konsortium" />
+  <description value="DiagnosticReport-Profil für das nNGM-Formular Panel (Functional Design NDP 2.0: panel/findingList/findingListEntry), abgeleitet von mii-pr-mtb-ngs-bericht. Small Variants, CNV, Strukturvarianten und TMB werden als Observation über DiagnosticReport.result verknüpft (Slice-Namen wie in der MII-Basis)." />
+  <fhirVersion value="4.0.1" />
+  <kind value="resource" />
+  <abstract value="false" />
+  <type value="DiagnosticReport" />
+  <baseDefinition value="https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/StructureDefinition/mii-pr-mtb-ngs-bericht" />
+  <derivation value="constraint" />
+  <differential>
+    <element id="DiagnosticReport.extension">
+      <path value="DiagnosticReport.extension" />
+      <slicing>
+        <discriminator>
+          <type value="value" />
+          <path value="url" />
+        </discriminator>
+        <description value="Slicing der nNGM-Extensions über die URL" />
+        <rules value="open" />
+      </slicing>
+    </element>
+    <element id="DiagnosticReport.extension:ngsPanelVersion">
+      <path value="DiagnosticReport.extension" />
+      <sliceName value="ngsPanelVersion" />
+      <short value="NGS Panel Version" />
+      <definition value="NGS Panel Version" />
+      <min value="0" />
+      <max value="1" />
+      <type>
+        <code value="Extension" />
+        <profile value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/ngspanelversion" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/ngsVersion" />
+        <comment value="NGS Panel Version" />
+      </mapping>
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/otherNgsVersion" />
+        <comment value='Bitte spezifizieren Sie "Anderes"' />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.extension:ngsPanelVersion.url">
+      <path value="DiagnosticReport.extension.url" />
+      <short value="URL der Extension ngsPanelVersion" />
+      <fixedUri value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/ngspanelversion" />
+      <mustSupport value="true" />
+    </element>
+    <element id="DiagnosticReport.extension:ngsPanelVersion.value[x]">
+      <path value="DiagnosticReport.extension.value[x]" />
+      <short value="NGS Panel Version" />
+      <definition value="NGS Panel Version" />
+      <type>
+        <code value="CodeableConcept" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/ngsVersion" />
+        <comment value="NGS Panel Version" />
+      </mapping>
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/otherNgsVersion" />
+        <comment value='Bitte spezifizieren Sie "Anderes"' />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.extension:analysisPossible">
+      <path value="DiagnosticReport.extension" />
+      <sliceName value="analysisPossible" />
+      <short value="Analyse möglich" />
+      <definition value="Analyse möglich" />
+      <min value="1" />
+      <max value="1" />
+      <type>
+        <code value="Extension" />
+        <profile value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/analysispossible" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/analysisPossible" />
+        <comment value="Analyse möglich" />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.extension:analysisPossible.url">
+      <path value="DiagnosticReport.extension.url" />
+      <short value="URL der Extension analysisPossible" />
+      <fixedUri value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/analysispossible" />
+      <mustSupport value="true" />
+    </element>
+    <element id="DiagnosticReport.extension:analysisPossible.value[x]">
+      <path value="DiagnosticReport.extension.value[x]" />
+      <short value="Analyse möglich" />
+      <definition value="Analyse möglich" />
+      <type>
+        <code value="boolean" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/analysisPossible" />
+        <comment value="Analyse möglich" />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.extension:analysisImpossibleReason">
+      <path value="DiagnosticReport.extension" />
+      <sliceName value="analysisImpossibleReason" />
+      <short value="Grund" />
+      <definition value="Grund" />
+      <min value="0" />
+      <max value="1" />
+      <type>
+        <code value="Extension" />
+        <profile value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/analysisimpossiblereason" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/analysisImpossibleReason" />
+        <comment value="Grund" />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.extension:analysisImpossibleReason.url">
+      <path value="DiagnosticReport.extension.url" />
+      <short value="URL der Extension analysisImpossibleReason" />
+      <fixedUri value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/analysisimpossiblereason" />
+      <mustSupport value="true" />
+    </element>
+    <element id="DiagnosticReport.extension:analysisImpossibleReason.value[x]">
+      <path value="DiagnosticReport.extension.value[x]" />
+      <short value="Grund" />
+      <definition value="Grund" />
+      <type>
+        <code value="CodeableConcept" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/analysisImpossibleReason" />
+        <comment value="Grund" />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.extension:otherAnalysisImpossibleReason">
+      <path value="DiagnosticReport.extension" />
+      <sliceName value="otherAnalysisImpossibleReason" />
+      <short value='Bitte spezifizieren Sie "Anderes"' />
+      <definition value='Bitte spezifizieren Sie "Anderes"' />
+      <min value="0" />
+      <max value="1" />
+      <type>
+        <code value="Extension" />
+        <profile value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/otherAnalysisImpossibleReason" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/otherAnalysisImpossibleReason" />
+        <comment value='Bitte spezifizieren Sie "Anderes"' />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.extension:otherAnalysisImpossibleReason.url">
+      <path value="DiagnosticReport.extension.url" />
+      <short value="URL der Extension otherAnalysisImpossibleReason" />
+      <fixedUri value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/otherAnalysisImpossibleReason" />
+      <mustSupport value="true" />
+    </element>
+    <element id="DiagnosticReport.extension:otherAnalysisImpossibleReason.value[x]">
+      <path value="DiagnosticReport.extension.value[x]" />
+      <short value='Bitte spezifizieren Sie "Anderes"' />
+      <definition value='Bitte spezifizieren Sie "Anderes"' />
+      <type>
+        <code value="string" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/otherAnalysisImpossibleReason" />
+        <comment value='Bitte spezifizieren Sie "Anderes"' />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.category">
+      <path value="DiagnosticReport.category" />
+      <slicing>
+        <discriminator>
+          <type value="value" />
+          <path value="coding.system" />
+        </discriminator>
+        <description value="Slice für den nNGM-Befundtyp" />
+        <rules value="open" />
+      </slicing>
+    </element>
+    <element id="DiagnosticReport.category:befundtyp">
+      <path value="DiagnosticReport.category" />
+      <sliceName value="befundtyp" />
+      <short value="nNGM-Befundtyp (Formular Panel)" />
+      <min value="1" />
+      <max value="1" />
+      <patternCodeableConcept>
+        <coding>
+          <system value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-befundtyp" />
+          <code value="panel" />
+        </coding>
+      </patternCodeableConcept>
+      <mustSupport value="true" />
+      <binding>
+        <strength value="required" />
+        <valueSet value="http://uk-koeln.de/fhir/ValueSet/nNGM/nngm-vs-befundtyp" />
+      </binding>
+    </element>
+    <element id="DiagnosticReport.subject">
+      <path value="DiagnosticReport.subject" />
+      <short value="Referenz auf Patient" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/Patient/nNGM/pseudonymisiert" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/Patient/nNGM/patient" />
+      </type>
+      <mustSupport value="true" />
+    </element>
+    <element id="DiagnosticReport.specimen">
+      <path value="DiagnosticReport.specimen" />
+      <short value="Referenz auf Probe (nNGM: Tumormaterial)" />
+      <definition value="Referenz auf Probe (nNGM: Tumormaterial)" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Specimen" />
+        <targetProfile value="http://hl7.org/fhir/StructureDefinition/Specimen" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/referenceGroup/biopsyID" />
+        <comment value="Tumormaterial" />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.effective[x]">
+      <path value="DiagnosticReport.effective[x]" />
+      <short value="Datum Untersuchungsergebnis" />
+      <definition value="Datum Untersuchungsergebnis" />
+      <type>
+        <code value="dateTime" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/referenceGroup/findingDate" />
+        <comment value="Datum Untersuchungsergebnis" />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.conclusion">
+      <path value="DiagnosticReport.conclusion" />
+      <short value="Kommentar" />
+      <definition value="Kommentar" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/comment" />
+        <comment value="Kommentar" />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.result:EinfacheVariante">
+      <path value="DiagnosticReport.result" />
+      <sliceName value="EinfacheVariante" />
+      <short value="Einfache Variante (nNGM: Einfache Variante je Zeile (Small Variants))" />
+      <definition value="Verweis auf Einfache Variante (nNGM: Einfache Variante je Zeile (Small Variants))" />
+      <min value="0" />
+      <max value="*" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-Einfache-Variante" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsGene" />
+        <comment value="Gen" />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.result:DiagnostischeImplikation">
+      <path value="DiagnosticReport.result" />
+      <sliceName value="DiagnostischeImplikation" />
+      <short value="Diagnostische Implikation (Biologische Interpretation)" />
+      <definition value="Diagnostische Implikation (Biologische Interpretation)" />
+      <min value="0" />
+      <max value="*" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-Diagnostische-Implikation" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/smallVariantsTableEntry/smallVariantsConsequence" />
+        <comment value="Biologische Interpretation" />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.result:CopyNumberVariant">
+      <path value="DiagnosticReport.result" />
+      <sliceName value="CopyNumberVariant" />
+      <short value="Copy Number Variant (nNGM: Copy Number Variation je Zeile)" />
+      <definition value="Verweis auf Copy Number Variant (nNGM: Copy Number Variation je Zeile)" />
+      <min value="0" />
+      <max value="*" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-CNV" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/copyNumberVariantTableEntry/copyNumberVariantGene" />
+        <comment value="Gen" />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.result:RNAFusion">
+      <path value="DiagnosticReport.result" />
+      <sliceName value="RNAFusion" />
+      <short value="RNA-Fusion (nNGM: Strukturvariante (Fusion) je Zeile)" />
+      <definition value="Verweis auf RNA-Fusion (nNGM: Strukturvariante (Fusion) je Zeile)" />
+      <min value="0" />
+      <max value="*" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-Strukturvariante" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/geneTable/structuralVariantTableEntry/structuralVariantGene" />
+        <comment value="Gen" />
+      </mapping>
+    </element>
+    <element id="DiagnosticReport.result:TumorMutionalBurden">
+      <path value="DiagnosticReport.result" />
+      <sliceName value="TumorMutionalBurden" />
+      <short value="Tumor Mutational Burden (nNGM: Tumormutationslast)" />
+      <definition value="Verweis auf Tumor Mutational Burden (nNGM: Tumormutationslast)" />
+      <min value="0" />
+      <max value="1" />
+      <type>
+        <code value="Reference" />
+        <targetProfile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-TMB" />
+      </type>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/tmbGroup/tmb" />
+        <comment value="Tumormutationslast" />
+      </mapping>
+    </element>
+  </differential>
+</StructureDefinition>

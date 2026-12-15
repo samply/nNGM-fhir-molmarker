@@ -1,0 +1,47 @@
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="nngm-vs-biologische-interpretation" />
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset" />
+  </meta>
+  <url value="http://uk-koeln.de/fhir/ValueSet/nNGM/nngm-vs-biologische-interpretation" />
+  <version value="0.1.0" />
+  <name value="nngm_vs_biologische_interpretation" />
+  <title value="nNGM Biologische Interpretation" />
+  <status value="draft" />
+  <experimental value="false" />
+  <date value="2026-12-02" />
+  <publisher value="nNGM Konsortium" />
+  <description value='LOINC LL4034-6 (ACMG-Klassen, wie nNGM-Feld consequence) plus nNGM-Code "other".' />
+  <compose>
+    <include>
+      <system value="http://loinc.org" />
+      <concept>
+        <code value="LA6668-3" />
+        <display value="Pathogenic" />
+      </concept>
+      <concept>
+        <code value="LA26332-9" />
+        <display value="Likely pathogenic" />
+      </concept>
+      <concept>
+        <code value="LA26333-7" />
+        <display value="Uncertain significance" />
+      </concept>
+      <concept>
+        <code value="LA26334-5" />
+        <display value="Likely benign" />
+      </concept>
+      <concept>
+        <code value="LA6675-8" />
+        <display value="Benign" />
+      </concept>
+    </include>
+    <include>
+      <system value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-biologische-interpretation" />
+      <concept>
+        <code value="other" />
+        <display value="Anderes" />
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

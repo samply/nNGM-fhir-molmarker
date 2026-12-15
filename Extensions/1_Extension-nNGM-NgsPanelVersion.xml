@@ -1,0 +1,74 @@
+<StructureDefinition xmlns="http://hl7.org/fhir">
+  <id value="ngspanelversion" />
+  <url value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/ngspanelversion" />
+  <version value="0.3.0" />
+  <name value="Extension_nNGM_NgsPanelVersion" />
+  <title value="nNGM Extension NGS-Panel-Version" />
+  <status value="draft" />
+  <date value="2026-12-04" />
+  <publisher value="nNGM Konsortium" />
+  <description value='Version des eingesetzten NGS-Panels (nNGM Panel 1.0 ... TSO 500, Archer, Andere). Ersetzt die MII-Konstruktion DeviceDefinition über GenomicStudy-Analysis (Entscheidung 02.12.2026). Bei "Anderes" steht der Freitext in CodeableConcept.text.' />
+  <fhirVersion value="4.0.1" />
+  <kind value="complex-type" />
+  <abstract value="false" />
+  <context>
+    <type value="element" />
+    <expression value="DiagnosticReport" />
+  </context>
+  <type value="Extension" />
+  <baseDefinition value="http://hl7.org/fhir/StructureDefinition/Extension" />
+  <derivation value="constraint" />
+  <differential>
+    <element id="Extension">
+      <path value="Extension" />
+      <short value="nNGM Extension NGS-Panel-Version" />
+      <definition value='Version des eingesetzten NGS-Panels (nNGM Panel 1.0 ... TSO 500, Archer, Andere). Ersetzt die MII-Konstruktion DeviceDefinition über GenomicStudy-Analysis (Entscheidung 02.12.2026). Bei "Anderes" steht der Freitext in CodeableConcept.text.' />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/ngsVersion" />
+        <comment value="NGS Lung Panel Version" />
+      </mapping>
+    </element>
+    <element id="Extension.url">
+      <path value="Extension.url" />
+      <fixedUri value="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/ngspanelversion" />
+    </element>
+    <element id="Extension.value[x]">
+      <path value="Extension.value[x]" />
+      <short value="nNGM Extension NGS-Panel-Version" />
+      <min value="1" />
+      <type>
+        <code value="CodeableConcept" />
+      </type>
+      <binding>
+        <strength value="required" />
+        <valueSet value="http://uk-koeln.de/fhir/ValueSet/nNGM/nngm-vs-ngs-panel" />
+      </binding>
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/ngsVersion" />
+        <comment value="NGS Lung Panel Version" />
+      </mapping>
+    </element>
+    <element id="Extension.value[x].coding.code">
+      <path value="Extension.value[x].coding.code" />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/ngsVersion" />
+        <comment value="NGS Lung Panel Version" />
+      </mapping>
+    </element>
+    <element id="Extension.value[x].text">
+      <path value="Extension.value[x].text" />
+      <short value='Freitext bei "Anderes"' />
+      <mustSupport value="true" />
+      <mapping>
+        <identity value="nNGM-Schema" />
+        <map value="panel/findingList/findingListEntry/detailsNGSPanelGroup/otherNgsVersion" />
+        <comment value='Bitte spezifizieren Sie "Anderes"' />
+      </mapping>
+    </element>
+  </differential>
+</StructureDefinition>

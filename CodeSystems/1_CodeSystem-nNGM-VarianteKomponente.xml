@@ -1,0 +1,30 @@
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="nngm-cs-variante-komponente" />
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem" />
+  </meta>
+  <url value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-variante-komponente" />
+  <version value="0.2.0" />
+  <name value="nngm_cs_variante_komponente" />
+  <title value="nNGM Variante Komponente" />
+  <status value="draft" />
+  <experimental value="false" />
+  <date value="2026-12-04" />
+  <publisher value="nNGM Konsortium" />
+  <description value="nNGM-eigene Komponenten-Codes für Variant-Observations, für die MII/LOINC keine passende Komponente bietet." />
+  <caseSensitive value="true" />
+  <content value="complete" />
+  <count value="3" />
+  <concept>
+    <code value="coverage" />
+    <display value="Coverage (Gesamt-Lesetiefe)" />
+  </concept>
+  <concept>
+    <code value="anteil-fusionsreads" />
+    <display value="Anteil Fusionsreads (%)" />
+  </concept>
+  <concept>
+    <code value="met-phaenotyp" />
+    <display value="MET-Phaenotyp" />
+  </concept>
+</CodeSystem>

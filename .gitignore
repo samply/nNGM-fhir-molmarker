@@ -1,0 +1,26 @@
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editoren / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Temporäre und Backup-Dateien
+*.tmp
+*.bak
+~$*
+
+# Archive und lokale Exporte
+*.zip
+
+# Simplifier-/FHIR-Paket-Cache
+fhirpkg.lock.json
+.fhir/
+node_modules/
+
+# Claude Code lokal
+.claude/

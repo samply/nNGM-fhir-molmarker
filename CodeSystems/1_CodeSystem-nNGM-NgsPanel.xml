@@ -1,0 +1,54 @@
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="nngm-cs-ngs-panel" />
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem" />
+  </meta>
+  <url value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-ngs-panel" />
+  <version value="0.1.0" />
+  <name value="nngm_cs_ngs_panel" />
+  <title value="nNGM NGS-Panel" />
+  <status value="draft" />
+  <experimental value="false" />
+  <date value="2026-12-02" />
+  <publisher value="nNGM Konsortium" />
+  <description value='NGS-Panel-Versionen laut Functional Design (Terminology ngsPanel; Test-Eintraege "test"/"testLoeschen" bewusst ausgenommen). Gen-Listen der Panels stehen im Functional Design und werden hier nicht dupliziert.' />
+  <caseSensitive value="true" />
+  <content value="complete" />
+  <count value="9" />
+  <concept>
+    <code value="Archer FusionPlex Lung Panel v2" />
+    <display value="Archer FusionPlex Lung Panel v2" />
+  </concept>
+  <concept>
+    <code value="CLCRPv2" />
+    <display value="Ion AmpliSeq Colon and Lung Research Panel v2 (Thermo Fisher)" />
+  </concept>
+  <concept>
+    <code value="nNGM_1.0" />
+    <display value="nNGM Panel 1.0" />
+  </concept>
+  <concept>
+    <code value="nNGM_2.0" />
+    <display value="nNGM Panel 2.0" />
+  </concept>
+  <concept>
+    <code value="nNGM_3.0" />
+    <display value="nNGM Panel 3.0" />
+  </concept>
+  <concept>
+    <code value="nNGM_3.1" />
+    <display value="nNGM Panel 3.1" />
+  </concept>
+  <concept>
+    <code value="nNGM_3.2" />
+    <display value="nNGM Panel 3.2" />
+  </concept>
+  <concept>
+    <code value="nNGM_500" />
+    <display value="TSO 500 (Illumina)" />
+  </concept>
+  <concept>
+    <code value="other" />
+    <display value="Andere" />
+  </concept>
+</CodeSystem>

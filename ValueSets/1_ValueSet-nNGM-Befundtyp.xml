@@ -1,0 +1,24 @@
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="nngm-vs-befundtyp" />
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablevalueset" />
+  </meta>
+  <url value="http://uk-koeln.de/fhir/ValueSet/nNGM/nngm-vs-befundtyp" />
+  <version value="0.1.0" />
+  <name value="nngm_vs_befundtyp" />
+  <title value="nNGM Befundtyp" />
+  <status value="draft" />
+  <experimental value="false" />
+  <date value="2026-12-02" />
+  <publisher value="nNGM Konsortium" />
+  <description value="Befundtypen der molekularen nNGM-Formulare." />
+  <compose>
+    <include>
+      <system value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-befundtyp" />
+      <concept>
+        <code value="panel" />
+        <display value="NGS Panel (DNA, inkl. CNV/TMB)" />
+      </concept>
+    </include>
+  </compose>
+</ValueSet>

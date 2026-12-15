@@ -1,0 +1,22 @@
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="nngm-cs-befundtyp" />
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem" />
+  </meta>
+  <url value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-befundtyp" />
+  <version value="0.1.0" />
+  <name value="nngm_cs_befundtyp" />
+  <title value="nNGM Befundtyp" />
+  <status value="draft" />
+  <experimental value="false" />
+  <date value="2026-12-02" />
+  <publisher value="nNGM Konsortium" />
+  <description value="Formular/Instrument, aus dem ein molekularer Befund stammt (Functional Design). Wird mit weiteren molekularen Formularen erweitert." />
+  <caseSensitive value="true" />
+  <content value="complete" />
+  <count value="1" />
+  <concept>
+    <code value="panel" />
+    <display value="NGS Panel (DNA, inkl. CNV/TMB)" />
+  </concept>
+</CodeSystem>

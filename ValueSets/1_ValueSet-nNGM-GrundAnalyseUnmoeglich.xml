@@ -1,0 +1,17 @@
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="nngm-vs-analysis-impossible-reason" />
+  <url value="http://uk-koeln.de/fhir/ValueSet/nNGM/nngm-vs-analysis-impossible-reason" />
+  <version value="0.2.0" />
+  <name value="nngm_vs_analysis_impossible_reason" />
+  <title value="nNGM Grund Analyse nicht moeglich" />
+  <status value="draft" />
+  <experimental value="false" />
+  <date value="2026-12-04" />
+  <publisher value="nNGM Konsortium" />
+  <description value="Grund, warum die Analyse nicht moeglich war." />
+  <compose>
+    <include>
+      <system value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-analysis-impossible-reason" />
+    </include>
+  </compose>
+</ValueSet>

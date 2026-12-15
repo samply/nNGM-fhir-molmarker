@@ -1,0 +1,22 @@
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="nngm-cs-biologische-interpretation" />
+  <meta>
+    <profile value="http://hl7.org/fhir/StructureDefinition/shareablecodesystem" />
+  </meta>
+  <url value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-biologische-interpretation" />
+  <version value="0.1.0" />
+  <name value="nngm_cs_biologische_interpretation" />
+  <title value="nNGM Biologische Interpretation (Ergaenzung)" />
+  <status value="draft" />
+  <experimental value="false" />
+  <date value="2026-12-02" />
+  <publisher value="nNGM Konsortium" />
+  <description value='Ergaenzung zu den LOINC-ACMG-Klassen: Wert "other" (Anderes).' />
+  <caseSensitive value="true" />
+  <content value="complete" />
+  <count value="1" />
+  <concept>
+    <code value="other" />
+    <display value="Anderes" />
+  </concept>
+</CodeSystem>

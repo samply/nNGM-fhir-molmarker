@@ -1,0 +1,118 @@
+<Bundle xmlns="http://hl7.org/fhir">
+  <!-- Beispiel (NDP 2.0): Panel mit Small Variant (EGFR), CNV (MET), Strukturvariante (ALK-Fusion) und TMB. Illustrativ, keine echten Daten; LOINC-Codes der MII-Slices vor Nutzung gegen die Basisprofile pruefen. -->
+  <type value="transaction" />
+  <entry>
+    <fullUrl value="urn:uuid:22222222-0000-0000-0000-000000000001" />
+    <resource>
+      <Observation xmlns="http://hl7.org/fhir">
+        <meta><profile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-Einfache-Variante" /></meta>
+        <extension url="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/completlyEvaluable"><valueBoolean value="true" /></extension>
+        <status value="final" />
+        <category><coding><system value="http://terminology.hl7.org/CodeSystem/observation-category" /><code value="laboratory" /></coding></category>
+        <code><coding><system value="http://loinc.org" /><code value="69548-6" /></coding></code>
+        <subject><reference value="Patient/example" /></subject>
+        <valueCodeableConcept><coding><system value="http://loinc.org" /><code value="LA9633-4" /></coding></valueCodeableConcept>
+        <component><code><coding><system value="http://loinc.org" /><code value="48018-6" /></coding></code>
+          <valueCodeableConcept><coding><system value="http://www.genenames.org/geneId" /><code value="HGNC:3236" /><display value="EGFR" /></coding></valueCodeableConcept></component>
+        <component><code><coding><system value="http://loinc.org" /><code value="51958-7" /></coding></code>
+          <valueCodeableConcept><coding><system value="https://www.ncbi.nlm.nih.gov/refseq/" /><code value="NM_005228.5" /></coding></valueCodeableConcept></component>
+        <component><code><coding><system value="http://loinc.org" /><code value="47999-8" /></coding></code><valueString value="19" /></component>
+        <component><code><coding><system value="http://loinc.org" /><code value="48004-6" /></coding></code>
+          <valueCodeableConcept><coding><system value="http://varnomen.hgvs.org" /><code value="NM_005228.5:c.2235_2249del" /></coding></valueCodeableConcept></component>
+        <component><code><coding><system value="http://loinc.org" /><code value="48005-3" /></coding></code>
+          <valueCodeableConcept><coding><system value="http://varnomen.hgvs.org" /><code value="p.Glu746_Ala750del" /></coding></valueCodeableConcept></component>
+        <component><code><coding><system value="http://loinc.org" /><code value="81258-6" /></coding></code>
+          <valueQuantity><value value="0.34" /><system value="http://unitsofmeasure.org" /><code value="1" /></valueQuantity></component>
+        <component><code><coding><system value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-variante-komponente" /><code value="coverage" /></coding></code>
+          <valueQuantity><value value="1450" /></valueQuantity></component>
+      </Observation>
+    </resource>
+    <request><method value="POST" /><url value="Observation" /></request>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:33333333-0000-0000-0000-000000000001" />
+    <resource>
+      <Observation xmlns="http://hl7.org/fhir">
+        <meta><profile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-Diagnostische-Implikation" /></meta>
+        <status value="final" />
+        <category><coding><system value="http://terminology.hl7.org/CodeSystem/observation-category" /><code value="laboratory" /></coding></category>
+        <code><coding><system value="http://hl7.org/fhir/uv/genomics-reporting/CodeSystem/tbd-codes-cs" /><code value="diagnostic-implication" /></coding></code>
+        <subject><reference value="Patient/example" /></subject>
+        <derivedFrom><reference value="urn:uuid:22222222-0000-0000-0000-000000000001" /></derivedFrom>
+        <component><code><coding><system value="http://loinc.org" /><code value="53037-8" /></coding></code>
+          <valueCodeableConcept><coding><system value="http://loinc.org" /><code value="LA6668-3" /><display value="Pathogenic" /></coding></valueCodeableConcept></component>
+      </Observation>
+    </resource>
+    <request><method value="POST" /><url value="Observation" /></request>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:55555555-0000-0000-0000-000000000001" />
+    <resource>
+      <Observation xmlns="http://hl7.org/fhir">
+        <meta><profile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-CNV" /></meta>
+        <status value="final" />
+        <category><coding><system value="http://terminology.hl7.org/CodeSystem/observation-category" /><code value="laboratory" /></coding></category>
+        <code><coding><system value="http://loinc.org" /><code value="69548-6" /></coding></code>
+        <subject><reference value="Patient/example" /></subject>
+        <component><code><coding><system value="http://loinc.org" /><code value="48018-6" /></coding></code><valueCodeableConcept><coding><system value="http://www.genenames.org/geneSymbol" /><code value="MET" /><display value="MET" /></coding></valueCodeableConcept></component>
+        <component><code><coding><system value="http://bwhc.de/mtb/genetics-copy-number-variant" /><code value="type" /></coding></code><valueCodeableConcept><coding><system value="http://bwhc.de/mtb/genetics-copy-number-variant" /><code value="high-level-gain" /></coding></valueCodeableConcept></component>
+        <component><code><coding><system value="https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/CodeSystem/mii-cs-mtb-molekulare-biomarker" /><code value="relative-copy-number" /></coding></code><valueQuantity><value value="8" /><system value="http://unitsofmeasure.org" /><code value="1" /></valueQuantity></component>
+      </Observation>
+    </resource>
+    <request><method value="POST" /><url value="Observation" /></request>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:66666666-0000-0000-0000-000000000001" />
+    <resource>
+      <Observation xmlns="http://hl7.org/fhir">
+        <meta><profile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-Strukturvariante" /></meta>
+        <status value="final" />
+        <category><coding><system value="http://terminology.hl7.org/CodeSystem/observation-category" /><code value="laboratory" /></coding></category>
+        <code><coding><system value="http://loinc.org" /><code value="69548-6" /></coding></code>
+        <subject><reference value="Patient/example" /></subject>
+        <valueCodeableConcept><coding><system value="http://loinc.org" /><code value="LA9633-4" /></coding></valueCodeableConcept>
+        <component><code><coding><system value="https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/CodeSystem/mii-cs-mtb-molekulare-biomarker" /><code value="three-prime-gene" /></coding></code><valueCodeableConcept><coding><system value="http://www.genenames.org/geneSymbol" /><code value="ALK" /><display value="ALK" /></coding></valueCodeableConcept></component>
+        <component><code><coding><system value="https://www.medizininformatik-initiative.de/fhir/ext/modul-mtb/CodeSystem/mii-cs-mtb-molekulare-biomarker" /><code value="five-prime-gene" /></coding></code><valueCodeableConcept><coding><system value="http://www.genenames.org/geneSymbol" /><code value="EML4" /><display value="EML4" /></coding></valueCodeableConcept></component>
+        <component><code><coding><system value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-variante-komponente" /><code value="anteil-fusionsreads" /></coding></code><valueQuantity><value value="12" /><unit value="%" /></valueQuantity></component>
+      </Observation>
+    </resource>
+    <request><method value="POST" /><url value="Observation" /></request>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:77777777-0000-0000-0000-000000000001" />
+    <resource>
+      <Observation xmlns="http://hl7.org/fhir">
+        <meta><profile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-Observation-TMB" /></meta>
+        <status value="final" />
+        <category><coding><system value="http://terminology.hl7.org/CodeSystem/observation-category" /><code value="laboratory" /></coding></category>
+        <code><coding><system value="http://loinc.org" /><code value="94076-7" /></coding></code>
+        <subject><reference value="Patient/example" /></subject>
+        <valueQuantity><value value="12.5" /><unit value="Mutations/Megabase" /><system value="http://unitsofmeasure.org" /><code value="1/1000000{Base}" /></valueQuantity>
+      </Observation>
+    </resource>
+    <request><method value="POST" /><url value="Observation" /></request>
+  </entry>
+  <entry>
+    <fullUrl value="urn:uuid:44444444-0000-0000-0000-000000000001" />
+    <resource>
+      <DiagnosticReport xmlns="http://hl7.org/fhir">
+        <meta><profile value="http://uk-koeln.de/fhir/StructureDefinition/nNGM/Profile-nNGM-DiagnosticReport-NGS-Befund" /></meta>
+        <extension url="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/ngspanelversion">
+          <valueCodeableConcept><coding><system value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-ngs-panel" /><code value="nNGM_3.2" /><display value="nNGM Panel 3.2" /></coding></valueCodeableConcept></extension>
+        <extension url="http://uk-koeln.de/fhir/StructureDefinition/Extension/nNGM/analysispossible"><valueBoolean value="true" /></extension>
+        <status value="final" />
+        <category><coding><system value="http://uk-koeln.de/fhir/CodeSystem/nNGM/nngm-cs-befundtyp" /><code value="panel" /></coding></category>
+        <code><coding><system value="http://loinc.org" /><code value="51969-4" /></coding></code>
+        <subject><reference value="Patient/example" /></subject>
+        <effectiveDateTime value="2026-11-20" />
+        <result><reference value="urn:uuid:22222222-0000-0000-0000-000000000001" /></result>
+        <result><reference value="urn:uuid:33333333-0000-0000-0000-000000000001" /></result>
+        <result><reference value="urn:uuid:55555555-0000-0000-0000-000000000001" /></result>
+        <result><reference value="urn:uuid:66666666-0000-0000-0000-000000000001" /></result>
+        <result><reference value="urn:uuid:77777777-0000-0000-0000-000000000001" /></result>
+        <conclusion value="Beispielkommentar" />
+      </DiagnosticReport>
+    </resource>
+    <request><method value="POST" /><url value="DiagnosticReport" /></request>
+  </entry>
+</Bundle>
