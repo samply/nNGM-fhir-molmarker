@@ -2,7 +2,7 @@
 
 FHIR-R4-Profile (4.0.1) des **nNGM-Konsortiums** (nationales Netzwerk Genomische Medizin, Lungenkrebs) für **molekulare Daten des NGS-Panels**. Sie beschreiben, wie Datenabsender molekulare Befunde per FHIR liefern, damit der FHIR-Import der EDC-Software **MedicalSyn** die nNGM-eCRF-Formulare befüllen kann.
 
-> **Status:** Entwurf (Version 0.3.1, `draft`). Die Profile sind noch nicht mit einem FHIR-Validator geprüft und können sich ändern.
+> **Status:** Entwurf (Version 0.3.1, `draft`). Die Profile sind noch in der Review-Phase und können sich ändern.
 
 ## Inhalt
 
