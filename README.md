@@ -53,6 +53,3 @@ Keine
 
 Änderungen erfolgen zuerst in diesem GitHub-Repository und werden dann in das Simplifier-Projekt übernommen, damit GitHub die zentrale Quelle bleibt.
 
-## Lizenz und Kontakt
-
-Herausgeber: nNGM Konsortium. Lizenz laut `package.json`: CC0-1.0. Rückfragen über das nNGM-Konsortium.
